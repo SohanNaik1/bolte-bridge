@@ -36,6 +36,14 @@ type TxEmail interface {
 	SetCursor(ctx context.Context, username, mailbox string, uid uint32, uidValidity uint32) error
 }
 
+// TxMatrix is the repository interface for Matrix related data.
+type TxMatrix interface {
+	// Cursor returns the last processed EventID for the configured room.
+	Cursor(ctx context.Context, eventID string) (string, error)
+	// SetCursor updates the current committed EventID for the configured room.
+	SetCursor(ctx context.Context, eventID string) error
+}
+
 // Tx is the transactional surface of the domain repository. Each method runs its
 // SQL against the transaction it belongs to; callers obtain a Tx from
 // Store.WithTx and never construct one. Domain methods are added here

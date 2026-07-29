@@ -7,14 +7,13 @@ import (
 	"bolte-bridge/internal/relay"
 )
 
-// Adapter is the Matrix medium edge of the bridge. It owns the Client it talks
-// to outright: the transport is an implementation detail of this package, so
-// callers configure the adapter and never name the Client themselves.
-//
-// Its Fetch, Send, and Commit methods are not implemented yet.
+// Adapter is the Matrix medium edge of the bridge.
 type Adapter struct {
 	client Client
 }
+
+// Compile-time assertion that Adapter satisfies core.Adapter.
+var _ core.Adapter = (*Adapter)(nil)
 
 // NewAdapter builds an Adapter and the Client it owns from ctx and cfg,
 // reporting any configuration or initialization error from Client construction.
@@ -51,9 +50,6 @@ func (a *Adapter) Send(_ context.Context, _ relay.RoutedMessage) (string, error)
 func (a *Adapter) Commit(_ context.Context, _ string) error {
 	return nil
 }
-
-// Compile-time assertion that Adapter satisfies core.Adapter.
-var _ core.Adapter = (*Adapter)(nil)
 
 // Close closes the underlying Matrix client.
 func (a *Adapter) Close(ctx context.Context) error {
